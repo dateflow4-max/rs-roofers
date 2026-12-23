@@ -811,23 +811,7 @@
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Opening WhatsApp…"; }
       if (errBox) errBox.hidden = true;
       let saved = false;
-      if (location.protocol === "http:" || location.protocol === "https:") {
-        const data = new URLSearchParams();
-        data.set("form-name", "booking");
-        data.set("bot-field", "");
-        data.set("service", payload.services.join(", "));
-        data.set("property", payload.property);
-        data.set("issue", payload.issue);
-        data.set("urgency", payload.urgency);
-        data.set("slot", payload.slot);
-        data.set("name", payload.name);
-        data.set("phone", payload.phone);
-        data.set("location", payload.location);
-        try {
-          const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() });
-          saved = res.ok;
-        } catch (x) { saved = false; }
-      }
+      // Vercel: bookings go via WhatsApp. No form POST needed.
       submitting = false;
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirm booking"; }
       bookSuccess(payload, waUrl, saved);
@@ -1022,7 +1006,7 @@
     try {
       const ctrl = new AbortController();
       const to = setTimeout(() => ctrl.abort(), 9000);
-      const res = await fetch("/.netlify/functions/chat", {
+      const res = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: messages.slice(-8) }), signal: ctrl.signal
       });
