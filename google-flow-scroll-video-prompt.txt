@@ -1,0 +1,169 @@
+ARES ROOFERS UK — GOOGLE FLOW PROMPT FOR THE SCROLL-BUILD VIDEO
+================================================================
+What this video is for: the "A roof, built layer by layer" section on the
+homepage. The site pins that section and scrubs the video forward/backward as
+the visitor scrolls. One locked-off, continuous, silent shot works best.
+
+HOW TO GENERATE IT IN GOOGLE FLOW (takes about 2 minutes)
+---------------------------------------------------------
+1. Open Google Flow (labs.google/flow) -> New project -> "Frames to video" or
+   "Text to video".
+2. Settings: Model = Veo 3.1 Quality (or Veo 3.1 Fast if you need it quicker);
+   Aspect ratio = 16:9; Resolution = 1080p (720p is also fine and seeks faster);
+   Duration = 8 seconds; Audio = OFF / silent.
+3. Paste PROMPT 1 below as the full video prompt. Generate 2–3 takes and pick
+   the one where the house stays perfectly still and the roof changes in order.
+4. Optional (gives the cleanest start look): generate a still first with
+   PROMPT 2 and use it as the start frame in "Frames to video".
+5. Download the best 8-second MP4. If you want finer detail, use PROMPT 3 to
+   make five clips and join them in order (CapCut, VN, or the ffmpeg command at
+   the bottom) into one file.
+6. Rename the final file to:  roof-build.mp4
+   and put it in:             ares-roofers-uk/assets/roof-build.mp4
+   The website detects the file automatically and switches the scroll section
+   from the drawn house to the video. No code changes are needed. Keep the
+   video silent; the page plays it muted and only moves it with the scrollbar.
+
+
+PROMPT 1 — MAIN PROMPT (copy everything between the lines)
+-----------------------------------------------------------
+FORMAT: 16:9, 8 seconds, 1080p, photorealistic, one continuous locked-off wide
+shot, no cuts, no camera movement, completely silent — no dialogue, no music,
+no voice-over, no sound effects.
+
+SETTING: A single two-storey British semi-detached brick house seen straight on
+from across a quiet residential street, centred in frame with clean margins of
+sky above and road below. Warm red-brown brick walls, white-framed sash
+windows, dark front door, small front garden, pale stone pavement. Soft golden
+late-afternoon British light, pale peach and apricot sky with thin clouds,
+distant rooftops slightly out of focus behind the house. Calm, premium,
+architectural commercial photography, 35mm lens, crisp natural detail, gentle
+film grain.
+
+ACTION: A precise stop-motion time-lapse in which the house roof builds itself
+layer by layer, in strict order, while the house, windows, doors, walls and
+camera stay perfectly still. No people, no workers, no ladders, no vehicles
+moving, no tools visible — only the roof materials assembling cleanly.
+
+0.0–1.4s  BARE FRAME: The house has a bare timber roof skeleton. Pale pine
+trusses and rafters outline a sharp gable; the sky shows through the open
+beams. No tiles, no membrane yet.
+
+1.4–3.0s  BATTENS AND MEMBRANE: Thin horizontal timber battens snap neatly
+across the rafters from the eaves to the ridge, then a sheet of charcoal-black
+breathable membrane rolls smoothly over the whole roof and seals both slopes.
+
+3.0–5.4s  SLATES: Blue-grey natural slates appear row by row, starting at the
+eaves and climbing to the ridge. Every row locks neatly under the row above,
+covering both slopes and the front-facing triangle completely. The slate
+pattern becomes perfectly even and crisp.
+
+5.4–6.6s  RIDGE AND CHIMNEY: Smooth dark ridge tiles cap the peak of the roof
+from end to end. A neat red-brick chimney stack rises at the right side of the
+roof and bright lead flashing is dressed around its base.
+
+6.6–8.0s  ROOFLINE AND FINISH: White fascia boards and black guttering click
+into place along the eaves, and dark downpipes drop neatly down the wall. The
+finished roof is clean, straight and watertight. Hold the finished house
+steady from 7.6s to 8.0s.
+
+CAMERA: Locked-off tripod at eye level, wide master shot, centred on the
+house. Absolutely no pan, tilt, zoom, push-in, pull-out, orbit, crane move or
+handheld shake. The house always fills about 55% of the frame width, with the
+entire roof silhouette visible at all times. Identical framing, identical
+lighting, identical architecture on every frame.
+
+LOOK: Warm terracotta brick, slate-blue roof, cream and peach sky, charcoal
+membrane, bright white fascia. Rich real texture in brick and slate, soft
+golden light coming from camera-left, gentle long shadows, high-end British
+property commercial, clean and realistic. No on-screen text, no captions, no
+logos, no watermarks, no user interface, no borders, no letterboxing.
+-----------------------------------------------------------
+
+
+NEGATIVE / THINGS TO AVOID (if Flow asks for a negative prompt or you are
+judging a take)
+--------------------------------------------------------------------------------
+text, captions, subtitles, logos, watermarks, UI, split screen, collage, cuts,
+camera movement, pan, zoom, orbit, crane, handheld shake, camera shake, people,
+workers, roofers, ladders, scaffolding, vehicles, moving cars, trees swaying,
+changing house, morphing windows, bending walls, cartoon, illustration, anime,
+3D render, plastic look, oversaturated colours, night, rain, snow, storm,
+fire, smoke, extra chimneys, missing roof, floating tiles, melted shapes,
+warped perspective, distorted architecture, duplicated roof, fisheye, blur.
+
+
+PROMPT 2 — START-FRAME IMAGE (optional, for "Frames to video")
+--------------------------------------------------------------
+Photorealistic architectural photograph, 16:9, of a single two-storey British
+semi-detached red-brick house seen straight on from across a quiet street,
+centred with generous sky above. The roof is stripped to a bare pale-pine
+timber frame: clean triangular trusses and rafters forming a sharp gable, open
+sky visible through the beams, no tiles and no membrane. White sash windows,
+dark front door, small neat front garden, pale pavement, soft golden
+late-afternoon light, pale peach and apricot sky, warm cinematic colour grade,
+35mm lens, crisp detail, no people, no text, no logos, no watermark.
+End-frame for the same shot: the identical house with a perfect finished
+blue-grey slate roof, dark ridge tiles, one red-brick chimney with bright lead
+flashing, white fascia boards and black guttering, same camera, same light.
+
+
+PROMPT 3 — FIVE-CLIP VERSION (optional, more realistic detail)
+---------------------------------------------------------------
+Generate each as its own 8-second, 16:9, 1080p, silent, locked-off Flow clip
+with the same house, street, framing and light, then join them in order A→E.
+Keep the first and last half-second calm so the joins feel natural.
+
+CLIP A — Bare frame to membrane:
+Locked-off wide shot of a British red-brick semi-detached house at golden hour,
+bare timber roof trusses visible against a peach sky. Time-lapse: battens
+fasten across the rafters and a charcoal breathable membrane rolls out and
+seals both roof slopes. House and camera perfectly still. No people, no text.
+
+CLIP B — Membrane to slates:
+Same house, same camera, same light. The dark membrane-covered roof is covered
+by blue-grey natural slates appearing row by row from the eaves upward until
+both slopes are perfectly tiled. Stop-motion time-lapse, house stays still.
+No people, no text.
+
+CLIP C — Slates, ridge and chimney:
+Same house, same camera, same light. A clean brick chimney stack rises on the
+right side of the finished slate roof; ridge tiles cap the peak and bright
+lead flashing is dressed around the chimney base. Precise time-lapse, house
+otherwise still. No people, no text.
+
+CLIP D — Fascia, gutters and final finish:
+Same house, same camera, same light. White fascia boards, black guttering and
+downpipes install along the eaves of the slate roof. End on a steady, handsome
+finished British house. No people, no text.
+
+CLIP E — Hero ending (2–4s pick-up):
+Same finished house, same locked-off camera, same light. Hold completely
+steady for the full clip with only faint cloud drift and a hint of warm light
+on the slate roof and brickwork. No camera movement, no people, no text.
+
+
+AFTER THE DOWNLOAD — MAKE THE MP4 SCROLL-SMOOTH (optional but recommended)
+--------------------------------------------------------------------------
+Browsers seek more smoothly in a video with frequent keyframes and no audio.
+If you have ffmpeg, run this once (replace the input name):
+
+ffmpeg -i flow-download.mp4 -an -vf "scale=1440:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -crf 23 -g 6 -keyint_min 6 -sc_threshold 0 -movflags +faststart assets/roof-build.mp4
+
+For very smooth scrubbing on slower laptops use -g 1 instead of -g 6 (bigger
+file). No ffmpeg? Just rename the downloaded Flow file to roof-build.mp4 and
+drop it in assets/ — the site still works and scrubs it.
+
+
+WHAT THE SITE DOES WITH IT
+--------------------------
+- Until assets/roof-build.mp4 exists, the section shows the inline animated
+  house SVG (already working).
+- As soon as the file exists, the video replaces the illustration and its
+  currentTime is tied to scroll progress through the section: scroll down and
+  the roof builds; scroll back up and it un-builds. The five captions
+  (frame → battens & membrane → slates → ridge & leadwork → fascia & gutters)
+  stay in sync with the same scroll progress.
+- Keep the clip silent and avoid cuts inside it: the section scrubs it like a
+  timeline, so a single locked-off shot reads best.
+- Keep the file name and folder exactly: ares-roofers-uk/assets/roof-build.mp4

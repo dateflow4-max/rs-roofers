@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Brick chimney with lead flashing">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d0e8"/><stop offset="1" stop-color="#f2ece2"/></linearGradient><pattern id="br" width="76" height="30" patternUnits="userSpaceOnUse"><rect width="76" height="30" fill="#9a5a44"/><path d="M0 29H76M38 0v15M0 15h76M19 15v15M57 15v15" stroke="#74402e" stroke-width="3"/></pattern><pattern id="t" width="110" height="62" patternUnits="userSpaceOnUse"><rect width="110" height="62" fill="#39465a"/><path d="M0 60H110M55 0v62" stroke="#202939" stroke-width="5"/></pattern></defs>
+<rect width="800" height="1000" fill="url(#sky)"/>
+<rect x="285" y="210" width="230" height="410" fill="url(#br)"/><rect x="260" y="175" width="280" height="42" fill="#6e4a3a"/>
+<rect x="320" y="105" width="52" height="72" fill="#8a5a48"/><rect x="428" y="105" width="52" height="72" fill="#8a5a48"/>
+<polygon points="255,650 545,600 575,720 235,790" fill="#8e98a5"/><path d="M255 650 L545 600" stroke="#cbd5e1" stroke-width="10"/>
+<polygon points="0,760 800,660 800,1000 0,1000" fill="url(#t)"/>
+</svg>

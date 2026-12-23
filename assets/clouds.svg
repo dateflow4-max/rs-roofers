@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice">
+<g fill="#ffffff">
+<ellipse cx="240" cy="560" rx="300" ry="90" opacity=".85"/>
+<ellipse cx="520" cy="610" rx="360" ry="100" opacity=".9"/>
+<ellipse cx="860" cy="570" rx="330" ry="95" opacity=".8"/>
+<ellipse cx="1180" cy="620" rx="380" ry="105" opacity=".9"/>
+<ellipse cx="1420" cy="560" rx="290" ry="85" opacity=".8"/>
+<ellipse cx="700" cy="520" rx="260" ry="80" opacity=".55"/>
+<ellipse cx="1050" cy="500" rx="240" ry="75" opacity=".5"/>
+</g>
+</svg>

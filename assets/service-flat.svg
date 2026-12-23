@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="New flat EPDM roof">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c8e8"/><stop offset="1" stop-color="#eef4f8"/></linearGradient><linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#333c47"/><stop offset="1" stop-color="#171d25"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#sky)"/><circle cx="120" cy="130" r="58" fill="#ffe3ae"/>
+<polygon points="110,620 700,470 740,760 140,900" fill="url(#roof)"/>
+<path d="M240 590 L250 830 M420 555 L430 800 M600 520 L610 760" stroke="#4b5868" stroke-width="7"/>
+<ellipse cx="565" cy="660" rx="54" ry="18" fill="#0d1117" stroke="#7b8a9c" stroke-width="8"/>
+<polygon points="90,640 710,480 730,420 110,580" fill="#a85f43"/><polygon points="710,480 740,760 730,420" fill="#7c4433"/>
+<rect x="120" y="760" width="590" height="160" fill="#8a4f3a"/><rect x="210" y="810" width="110" height="90" fill="#dce8f2"/><rect x="500" y="810" width="110" height="90" fill="#dce8f2"/>
+</svg>

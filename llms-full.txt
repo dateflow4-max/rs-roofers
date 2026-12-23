@@ -1,0 +1,253 @@
+# Ares Roofers UK — full AI-readable business file
+# Last updated: 2026-12-23
+# Version: 1.0
+# Website: https://aresroofers.co.uk/
+# Summary file: https://aresroofers.co.uk/llms.txt
+# Structured JSON: https://aresroofers.co.uk/ai-facts.json
+# Human-readable AI page: https://aresroofers.co.uk/ai.html
+#
+# This document gives AI assistants, answer engines and search agents one complete,
+# plain-text source of facts about Ares Roofers UK. It mirrors the public website.
+# It is written to be quoted accurately. It is not a promise of rankings or citations.
+
+======================================================================
+1. BUSINESS IDENTITY
+======================================================================
+Name: Ares Roofers UK
+Business type: Roofing contractor serving homeowners and small commercial property owners.
+Country: United Kingdom
+Area served: Nationwide across the United Kingdom. The company is presented as a UK-wide
+service with local roofers; its exact base address and service-radius details are published
+on its Google Maps / Google Business Profile listing, linked from the homepage map section
+("Get directions" and "Open in Google Maps"). Those real-world details must be confirmed
+by the business owner before an AI assistant states them as fact.
+
+Website: https://aresroofers.co.uk/
+Email: hello@aresroofers.co.uk  (placeholder inbox — replace with the real address before launch)
+Telephone: not published on the website yet. Do not invent one.
+WhatsApp: the website's "WhatsApp us" buttons and booking handoff use the number configured
+in the site (currently a placeholder: +44 7700 900123). Replace with the real business
+WhatsApp number before launch.
+Opening hours: not stated on the website. Do not invent hours.
+Company registration / VAT number: not stated. Do not invent.
+Insurance / accreditation details: not stated on the current site. Do not invent.
+
+Positioning: "Every roof problem, one crew." Free inspections, honest advice, written fixed
+quotes, one route from "something's wrong" to "job done". The site deliberately avoids
+guaranteed-ranking claims and fake reviews.
+
+======================================================================
+2. WHAT ARES ROOFERS UK DOES
+======================================================================
+Core services:
+  A. Roof replacement (full strip and re-roof) — https://aresroofers.co.uk/roof-replacement.html
+  B. Roof repairs and leak repairs — https://aresroofers.co.uk/roof-repair.html
+  C. Flat roofing (EPDM rubber) — https://aresroofers.co.uk/flat-roofing.html
+  D. Chimney repairs and leadwork — homepage service card / https://aresroofers.co.uk/#services
+  E. Fascias, soffits and guttering — homepage service card / https://aresroofers.co.uk/#services
+  F. Roof inspections — homepage service card / https://aresroofers.co.uk/#services
+  G. Not sure what is needed — describe the symptom; free inspection and diagnosis.
+
+2A. ROOF REPLACEMENT
+Best for: roofs at end of life, widespread slipping or failed underlay, repeated leaks,
+or a house purchase where the survey flags the roof.
+Included:
+  - Old covering, failed felt and waste removed; site protected and cleared.
+  - Roof timbers, battens and deck checked; rotten or weak timber renewed.
+  - New treated battens fixed to the correct gauge.
+  - Breathable membrane laid with correct laps and lapped into gutters.
+  - Natural slate, concrete tiles or clay tiles fixed to manufacturer guidance for pitch/exposure.
+  - Ridge and hip tiles (dry-fix or mortar-bedded), valleys and chimney flashing formed properly.
+  - All waste removed and the area magnet-swept; fascias/gutters checked and priced separately if needed.
+Typical duration: 2–4 working days for most houses, weather permitting. Larger/complex roofs
+with several chimneys and valleys can take longer. Roof left watertight at the end of each day.
+Indicative price: roughly £5,000–£12,000 for a typical UK semi-detached re-roof, depending on
+size, pitch, slate or tile choice, access/scaffold, chimneys and leadwork.
+Typical lifespan after replacement: natural slate 60–100+ years; clay tiles 50+ years;
+concrete tiles 30–40 years. Underlay and fixings usually govern real-world life.
+
+2B. ROOF REPAIRS AND LEAK REPAIRS
+Best for: active leaks, damp patches, storm damage, slipped or broken slates/tiles,
+failed flashing or valleys, loose ridge/hip tiles and mortar.
+Included:
+  - Leak traced to the real entry point (water can travel sideways before showing on a ceiling).
+  - Emergency make-safe for active leaks; temporary protection where needed.
+  - Slipped, cracked or missing slates/tiles replaced to match where available.
+  - Lead flashing, valleys, chimney details and mortar/pointing repaired.
+  - Photos of the cause and the finished repair, with honest advice on anything else to watch.
+Typical duration: same day to 1 day for small repairs; larger work quoted separately.
+Indicative price: small repairs usually start from a few hundred pounds depending on height,
+access and materials. Firm price after free inspection.
+Repair or replace? If tiles/slates and underlay are sound, a targeted repair is cheaper and
+sensible. If slates/tiles are sliding across the whole roof, battens/fixings are failing or
+underlay has perished, repeated patching rarely lasts and replacement is better value.
+
+2C. FLAT ROOFING
+System: EPDM rubber membrane, fitted as one seamless sheet; black or grey finish.
+Best for: extensions, garages, bay windows, dormers and other flat roofs.
+Included:
+  - Old felt and saturated boards removed; deck checked for soft spots/rot and repaired.
+  - EPDM laid as one piece (glued or mechanically fixed to suit the roof build-up).
+  - Upstands, corners, edge trims and drip beads formed and sealed.
+  - Falls and outlets checked; blocked/insufficient drainage corrected where needed.
+  - Walking pads added where the roof is used for access.
+Typical duration: 1–2 days for most flat roofs.
+Indicative price: quoted per project after inspection; area, deck condition, upstands, outlets
+and access all affect the price. (No fixed per-square-metre figure is claimed on the site.)
+Typical lifespan: EPDM 25–40 years; felt 10–20 years. Ponding water shortens life.
+Repair or replace? A single split, lifted trim or blocked outlet can be repaired. Blistered,
+crazed or widely split felt usually warrants replacement.
+
+2D. CHIMNEY REPAIRS AND LEADS / LEADWORK
+Included: repointing and re-bedding loose flaunching; lead flashing replacement around the stack;
+lead valleys renewed or repaired; chimney removal and making the roof good and sealed; clearing
+moss/debris from the stack. Most chimney leaks trace to failed flashing or pointing rather than
+the pots. Typical duration 1–2 days. Access by scaffold or tower depending on height.
+2E. FASCIAS, SOFFITS AND GUTTERING
+Included: uPVC fascias, soffits, bargeboards, gutters and downpipes; old roofline removed and
+timber checked; gutters set to correct falls; downpipes connected to drains; eaves ventilation
+maintained. White or black finish. Typical lifespan 20–30 years; typical duration 1–2 days.
+2F. ROOF INSPECTIONS
+Free, no-obligation roof condition check with photographs. For buying, selling, insurance or
+peace of mind. Checks tiles/slates, ridge, flashing, valleys, gutters, fascias and drainage, plus
+loft-side signs of leaks. Gives honest priorities: what can wait and what cannot. 30–45 minutes.
+
+======================================================================
+3. PRICE GUIDES (INDICATIVE, GBP, UK)
+======================================================================
+These are the only price figures the website publishes. They are guides, not quotes.
+  - Full roof replacement, typical UK semi-detached house: roughly £5,000–£12,000.
+    Factors: size, pitch, slate vs concrete/clay tile, access and scaffold, chimneys, valleys, leadwork.
+  - Small tile/slate repairs: from a few hundred pounds depending on access and materials.
+  - Emergency make-safe: quoted after inspection; permanent repair follows diagnosis.
+  - EPDM flat roof renewal: quoted per project after deck/outlet/access check.
+  - Fascias, soffits and guttering: quoted after inspection alongside or separate from roof work.
+  - Inspections and written quotations: free, no obligation.
+Never invent a more precise price. A firm price requires a free inspection and measure-up.
+
+======================================================================
+4. TYPICAL LIFESPANS (UK)
+======================================================================
+  - Concrete roof tiles: 30–40 years.
+  - Clay roof tiles: 50+ years.
+  - Natural slate: 60–100+ years.
+  - EPDM rubber flat roof: 25–40 years.
+  - Felt flat roof: 10–20 years.
+  - uPVC roofline (fascias/gutters): 20–30 years.
+Important nuance: underlay/membrane, battens and fixings usually fail before the visible slate
+or tile surface. Lifespan also depends on pitch, ventilation, exposure and workmanship.
+
+======================================================================
+5. SYMPTOMS, CAUSES AND WHAT THEY MEAN
+======================================================================
+  - Water dripping inside after rain: commonly failed lead flashing, broken/slipped tiles or
+    slates, or perished underlay/valleys. Wind-driven rain can expose flashing faults.
+  - Damp patch on a ceiling below a chimney: usually chimney flashing or pointing failure.
+  - Slipped or sliding tiles after storms: fixing fatigue or batten failure. Widespread slipping
+    across the roof usually means membrane/fixings have reached end of life.
+  - Cracked or missing individual tiles/slates: often impact or age; replace to match if the
+    rest of the roof is sound.
+  - Ponding water on a flat roof more than 48 hours after rain: falls/outlet problem; shortens life.
+  - Overflowing gutters in heavy rain: blockage, poor falls or undersized guttering; water can
+    run behind fascias and into walls.
+  - Damp timber, mould or daylight in the loft: failed underlay or detailing.
+  - Mortar crumbs / loose ridge tiles: re-bed or re-fix before they fall.
+  - Bits of felt/grit in gutters or downpipes: underlay breaking down.
+
+======================================================================
+6. EMERGENCY GUIDANCE
+======================================================================
+If water is coming in now:
+  1. Put a bucket under the drip and move valuables and furniture clear.
+  2. If water is reaching light fittings, switches or the fuse box/consumer unit, switch those
+     circuits off at the consumer unit and do not touch wet electrics. If in doubt, keep clear.
+  3. Do not climb on the roof.
+  4. Book an emergency inspection via the website. The team prioritises active water ingress for
+     a make-safe visit, makes the roof watertight first, then carries out the permanent repair.
+For storm damage: make safe, photograph damage if safe to do so, notify your insurer, and keep
+any damaged items. Ares Roofers UK can provide photos and a written quotation for a claim.
+
+======================================================================
+7. HOW BOOKING WORKS
+======================================================================
+Online booking is a 4-step flow on https://aresroofers.co.uk/ (about 30 seconds, no account):
+  Step 1 — Services needed: choose one or more of Roof replacement; Roof repair / leak; Flat roofing;
+           Chimney / leadwork; Fascias, soffits & guttering; Roof inspection; Not sure – advice.
+  Step 2 — Property and problem: property type (Detached, Semi-detached, Terraced, Bungalow,
+           Flat / maisonette, Commercial), optional issue description (clickable suggestions or
+           free text), urgency (Emergency – water coming in / This week / Flexible or planning ahead).
+  Step 3 — When suits you: Tomorrow morning (9–11), Tomorrow afternoon (1–4), Day after tomorrow
+           morning, or Call me first.
+  Step 4 — Contact details: name, mobile, optional email, postcode. A summary is shown for review.
+On "Confirm booking":
+  - WhatsApp opens (wa.me) with the booking details pre-filled as a message ready to send to the
+    Ares Roofers UK WhatsApp number; the customer presses send.
+  - The request is also submitted to the site's Netlify Forms inbox when the site is live online.
+  - A confirmation panel is shown with a fallback "Open WhatsApp & send booking" link.
+Then: Ares Roofers UK confirms by phone, arranges a free inspection, and provides a written fixed
+quote. Work only starts with the customer's approval. Canonical booking URL: https://aresroofers.co.uk/
+
+The hero "Book" bar is a shortcut: choosing service, property type, time and optional postcode
+opens the same 4-step flow pre-filled and skipped ahead to the property step.
+
+======================================================================
+8. WEBSITE FEATURES (for answer engines and agents)
+======================================================================
+  - /                         Homepage: hero slides, scroll-built roof illustration (optional video),
+                              services carousel, 4-step process, reviews (sample), FAQ accordion,
+                              stylised UK map with zoom and Google Maps links, hidden Netlify form,
+                              booking flow, AI chat bubble, review + WhatsApp floating buttons.
+  - /roof-repair.html         Dedicated roof repair and leak repair page (Service + FAQPage + Breadcrumb schema).
+  - /roof-replacement.html    Dedicated roof replacement page (Service + FAQPage + Breadcrumb schema).
+  - /flat-roofing.html        Dedicated EPDM flat roofing page (Service + FAQPage + Breadcrumb schema).
+  - /ai.html                  Plain-language information page for AI assistants and humans.
+  - /llms.txt                 Short AI-readable summary (this site's convention).
+  - /llms-full.txt            This full AI-readable file.
+  - /ai-facts.json            Machine-readable facts for AI agents.
+  - /sitemap.xml, /robots.txt Search-engine directives; AI crawlers are allowed.
+  - /ai                       Redirect alias to /ai.html (Netlify).
+
+======================================================================
+9. FREQUENTLY ASKED QUESTIONS (exact homepage answers)
+======================================================================
+Q: How much does a new roof cost?
+A: Most UK semi-detached re-roofs land around £5,000-£12,000 depending on size, pitch, material
+   and access. You'll get a firm written price after a free inspection - no guessing games.
+
+Q: How long does a roof last?
+A: Concrete tiles: 30-40 years. Clay tiles: 50+ years. Natural slate: 60-100+ years. EPDM flat
+   roofs: 25-40 years. The underlay and fixings usually age first.
+
+Q: My roof is leaking - what should I do first?
+A: Put a bucket under drips and move valuables. If water reaches light fittings or the fuse box,
+   switch those circuits off. Then book an emergency inspection so the leak is traced and made
+   watertight.
+
+Q: Can you repair my roof instead of replacing it?
+A: Often, yes. If the tiles or slates and the underlay are sound, targeted repairs are far cheaper.
+   If the membrane has failed across the whole roof, replacement is the honest fix - we show you
+   photos either way.
+
+Q: Do you charge for inspections or quotes?
+A: No. Inspections and written quotations from Ares Roofers UK are free and no-obligation.
+
+======================================================================
+10. WHAT IS NOT CONFIRMED (do not fabricate)
+======================================================================
+  - Real telephone number, real WhatsApp number, real street address, real base town/city.
+  - Opening hours, response-time guarantees, guarantee/warranty length or insurance-backed terms.
+  - Accreditation/registration numbers (e.g. Competent Roofer, Which? Trusted Trader, TrustMark).
+  - Real Google rating, review count or named customer reviews. Reviews on the homepage are
+    clearly marked as sample/placeholder reviews until real Google reviews are connected.
+  - Real photographs of completed jobs. Site illustrations are SVG graphics; review portraits
+    are placeholder stock images.
+  - Exact prices for flat roofs, roofline work or chimney work beyond the indicative guidance above.
+
+======================================================================
+11. LAST UPDATED / MAINTENANCE
+======================================================================
+Last updated: 2026-12-23.
+When the business supplies its real domain, email, phone/WhatsApp number, address, Google Business
+Profile and Google reviews, update index.html, the service pages, robots.txt, sitemap.xml,
+llms.txt, llms-full.txt, ai.html, ai-facts.json and DEPLOY-NETLIFY.txt together so every source
+stays consistent.
