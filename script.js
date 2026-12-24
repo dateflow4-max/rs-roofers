@@ -61,9 +61,9 @@
      ========================================================================== */
   (function heroShow() {
     const SL = [
-      { img: "assets/hero.svg", title: ["ROOFS DONE RIGHT"], thumb: 2, h: "Free roof inspections", p: "Roof repairs, replacements & flat roofs across Kampala and Uganda — inspected free and quoted in writing.", pos: "center 38%", mpos: "92% 12%" },
-      { img: "assets/service-replacement.svg", title: ["BUILT TO LAST"], thumb: 1, h: "Roof replacements", p: "Slate & tile re-roofs: new battens, breathable membrane, ridge tiles and leadwork.", pos: "center 32%", mpos: "64% 20%" },
-      { img: "assets/service-repair.svg", title: ["LEAKS", "SORTED"], thumb: 0, h: "Repairs, fast", p: "Broken tiles, slipped slates and storm damage — made watertight properly across Uganda.", pos: "center 42%", mpos: "55% 22%" }
+      { img: "assets/hero.svg", vid: "assets/videos/1.mp4", title: ["ROOFS DONE RIGHT"], thumb: 2, h: "Free roof inspections", p: "Roof repairs, replacements & flat roofs across Kampala and Uganda — inspected free and quoted in writing.", pos: "center 38%", mpos: "92% 12%" },
+      { img: "assets/service-replacement.svg", vid: "assets/videos/2.mp4", title: ["BUILT TO LAST"], thumb: 1, h: "Roof replacements", p: "Slate & tile re-roofs: new battens, breathable membrane, ridge tiles and leadwork.", pos: "center 32%", mpos: "64% 20%" },
+      { img: "assets/service-repair.svg", vid: "assets/videos/3.mp4", title: ["LEAKS", "SORTED"], thumb: 0, h: "Repairs, fast", p: "Broken tiles, slipped slates and storm damage — made watertight properly across Uganda.", pos: "center 42%", mpos: "55% 22%" }
     ];
     const TH = [
       { src: "assets/service-repair.svg", pos: "center 42%" },
@@ -81,6 +81,15 @@
       ph.style.backgroundImage = `url('${s.img}')`;
       ph.style.setProperty("--pos", s.pos);
       ph.style.setProperty("--mpos", s.mpos || s.pos);
+      if (s.vid) {
+        const v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+        v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
+        const src = document.createElement("source"); src.src = s.vid; src.type = "video/mp4";
+        v.appendChild(src);
+        v.addEventListener("canplay", () => v.classList.add("ready"), { once: true });
+        ph.appendChild(v);
+      }
       d.style.zIndex = i === 0 ? 2 : 0; d.style.visibility = i === 0 ? "visible" : "hidden";
       slidesEl.appendChild(d);
     });
@@ -172,6 +181,13 @@
     }
     function kb() {
       const ph = slideEls[cur].querySelector(".ph"), t0 = performance.now(), me = cur;
+      // play active slide video, pause others
+      slideEls.forEach((s, i) => {
+        const v = s.querySelector("video");
+        if (!v) return;
+        if (i === cur) { v.load(); v.play().catch(() => {}); }
+        else { v.pause(); }
+      });
       (function f() {
         if (cur !== me || busy) return;
         const t = (performance.now() - t0) / 1000;
@@ -394,7 +410,33 @@
   layoutServices();
   update();
 
-  /* ---------- reviews: horizontal carousel that moves right-to-left ---------- */
+  /* ---------- service card videos: lazy load, play on hover (desktop) / autoplay muted (mobile) ---------- */
+  (function svcVideos() {
+    const cards = $$(".card");
+    const isMobile = () => !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const loadVideo = (v) => {
+      if (v.dataset.loaded) return;
+      v.dataset.loaded = "1";
+      v.load();
+      v.addEventListener("canplay", () => v.classList.add("ready"), { once: true });
+    };
+    const io = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const v = e.target.querySelector("video"); if (v) loadVideo(v);
+          if (isMobile()) { const v2 = e.target.querySelector("video"); if (v2) v2.play().catch(() => {}); }
+          io.unobserve(e.target);
+        }), { threshold: 0.1 })
+      : null;
+    cards.forEach((card) => {
+      const v = card.querySelector("video"); if (!v) return;
+      if (io) io.observe(card);
+      else loadVideo(v);
+      // desktop: play on hover, pause on leave
+      card.addEventListener("mouseenter", () => { loadVideo(v); v.play().catch(() => {}); });
+      card.addEventListener("mouseleave", () => { v.pause(); });
+    });
+  })();
   (function reviewsCarousel() {
     const rail = $("#reviewTrack"), prev = $("#revPrev"), next = $("#revNext");
     if (!rail) return;
