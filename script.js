@@ -439,46 +439,48 @@
     });
   })();
   /* ---------- reviews: CSS marquee, pause on hover via CSS ---------- */
-  (function reviewMarquee() {
+    (function reviewMarquee() {
     var track = document.getElementById('reviewTrack');
     if (!track) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var cards = Array.from(track.querySelectorAll('.review-card'));
-    // Clone cards 3× for seamless infinite loop (4 total sets = 16 cards)
     for (var i = 0; i < 3; i++) {
       cards.forEach(function(c) { var clone = c.cloneNode(true); clone.setAttribute('aria-hidden','true'); track.appendChild(clone); });
     }
   })();
 
   /* ---------- how-it-works: scroll-locked sequential step reveal ---------- */
-  (function howStepsInit() {
-    const howSec = $("#how"), howStepsAll = $$(".how-step");
-    if (!howSec || !howStepsAll.length) return;
-    let litCount = 0;
-    // light step 1 immediately when section enters view
-    function lightStep(n) {
-      if (n >= howStepsAll.length) return;
-      howStepsAll.forEach((s, i) => {
-        if (i < n) s.classList.add("done");
-        else s.classList.remove("done");
-        s.classList.toggle("lit", i === n);
+    /* ---------- how-it-works: vertical animated line, fade-in text, numbers appear ---------- */
+  (function howLineAnimation() {
+    const howSec = $("#how"), lineEl = $("#howLineEl"), steps = $$(".how-step");
+    if (!howSec || !lineEl || !steps.length) return;
+    
+    function update() {
+      const rect = howSec.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      const progress = Math.max(0, Math.min(1, (-rect.top + viewH * 0.3) / (rect.height - viewH * 0.5)));
+      
+      const stepIndex = Math.floor(progress * (steps.length + 0.3));
+      const current = Math.min(stepIndex, steps.length - 1);
+      
+      steps.forEach((step, i) => {
+        if (i < current) {
+          step.classList.add("done");
+          step.classList.remove("lit");
+        } else if (i === current) {
+          step.classList.add("lit");
+          step.classList.remove("done");
+        } else {
+          step.classList.remove("lit", "done");
+        }
       });
-      litCount = n;
+      
+      const trackH = $(".how-track").offsetHeight;
+      lineEl.setAttribute("y2", progress * trackH);
     }
-    lightStep(0);
-    if (reduced) { howStepsAll.forEach((s) => { s.classList.add("done"); s.classList.remove("lit"); }); return; }
-    // drive steps from scroll progress within the how section
-    function onScroll() {
-      const r = howSec.getBoundingClientRect();
-      const total = Math.max(1, r.height - window.innerHeight);
-      const p = Math.max(0, Math.min(1, -r.top / total));
-      // 4 steps across 0→1 progress: step lights at 0, 0.25, 0.5, 0.75
-      // Add +1 to length so the last step completes before section ends
-      const step = Math.min(howStepsAll.length - 1, Math.floor(p * (howStepsAll.length + 1)));
-      if (step !== litCount) lightStep(step);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    
+    window.addEventListener("scroll", update, { passive: true });
+    update();
   })();
 
   /* ==========================================================================
