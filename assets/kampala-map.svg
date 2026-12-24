@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="Illustrative map of Kampala showing RS Roofing Contractors Uganda on Ian Rd, near central Kampala">
+  <defs>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#efe4d3"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ec"/><stop offset="1" stop-color="#b8d5e0"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#23303a" flood-opacity=".2"/></filter>
+    <filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#201a16" flood-opacity=".32"/></filter>
+  </defs>
+
+  <!-- land + subtle grid -->
+  <rect width="800" height="520" fill="url(#land)"/>
+  <g stroke="#1d1a1c" stroke-width="1" opacity=".045">
+    <path d="M80 0V520M160 0V520M240 0V520M320 0V520M400 0V520M480 0V520M560 0V520M640 0V520M720 0V520"/>
+    <path d="M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800M0 480H800"/>
+  </g>
+
+  <!-- green spaces -->
+  <g fill="#cfe3c1" opacity=".8">
+    <ellipse cx="575" cy="165" rx="86" ry="46" transform="rotate(-18 575 165)"/>
+    <ellipse cx="196" cy="286" rx="58" ry="36" transform="rotate(24 196 286)"/>
+    <ellipse cx="640" cy="366" rx="52" ry="28" transform="rotate(-12 640 366)"/>
+  </g>
+
+  <!-- Lake Victoria shore, bottom right -->
+  <path d="M505 520 C560 492 600 462 648 440 C700 416 748 402 800 388 L800 520 Z" fill="url(#water)"/>
+  <path d="M505 520 C560 492 600 462 648 440 C700 416 748 402 800 388" fill="none" stroke="#9dc0ce" stroke-width="2" stroke-dasharray="5 6"/>
+  <text x="776" y="502" text-anchor="end" font-family="Urbanist,Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#4c7181" opacity=".8">LAKE VICTORIA</text>
+
+  <!-- minor roads -->
+  <g fill="none" stroke="#e2d8ca" stroke-width="7" stroke-linecap="round">
+    <path d="M395 255 C470 220 540 214 612 238 C670 256 720 250 800 228"/>
+    <path d="M420 290 C470 330 520 360 590 372 C660 384 720 420 760 470"/>
+    <path d="M430 250 C450 190 500 150 560 112 C610 80 660 70 720 62"/>
+    <path d="M380 285 C330 320 290 360 268 410 C252 446 220 472 180 500"/>
+    <path d="M350 250 C300 210 250 180 190 166 C150 156 110 160 70 178"/>
+  </g>
+
+  <!-- main roads (casing + white) -->
+  <g fill="none" stroke="#d6c8b6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path id="rdEntebbe" d="M438 278 C386 318 322 360 268 410 C244 432 214 456 168 482"/>
+    <path id="rdJinja" d="M438 278 C512 300 582 336 646 380 C692 412 736 446 790 466"/>
+    <path id="rdKira" d="M446 268 C516 246 588 214 656 176 C700 152 742 136 800 126"/>
+    <path id="rdHoima" d="M440 264 C382 228 318 188 256 160 C202 136 146 124 86 122"/>
+    <path id="rdGayaza" d="M454 262 C494 214 536 166 576 112 C602 78 630 50 668 26"/>
+  </g>
+  <g fill="none" stroke="#fffdf9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M438 278 C386 318 322 360 268 410 C244 432 214 456 168 482"/>
+    <path d="M438 278 C512 300 582 336 646 380 C692 412 736 446 790 466"/>
+    <path d="M446 268 C516 246 588 214 656 176 C700 152 742 136 800 126"/>
+    <path d="M440 264 C382 228 318 188 256 160 C202 136 146 124 86 122"/>
+    <path d="M454 262 C494 214 536 166 576 112 C602 78 630 50 668 26"/>
+  </g>
+
+  <!-- road labels -->
+  <g font-family="Urbanist,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#7a6c60" paint-order="stroke" stroke="#f7f1e6" stroke-width="3.5" stroke-linejoin="round" letter-spacing=".03em">
+    <text x="236" y="452" transform="rotate(-38 236 452)">ENTEBBE RD</text>
+    <text x="588" y="349" transform="rotate(28 588 349)">JINJA RD</text>
+    <text x="600" y="207" transform="rotate(-19 600 207)">KIRA RD</text>
+    <text x="176" y="128" transform="rotate(-8 176 128)">HOIMA RD</text>
+    <text x="545" y="108" transform="rotate(-56 545 108)">GAYAZA RD</text>
+    <text x="492" y="310" transform="rotate(18 492 310)">YUSUF LULE RD</text>
+  </g>
+
+  <!-- neighbourhood labels -->
+  <g font-family="Urbanist,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#5c5148" opacity=".78" paint-order="stroke" stroke="#f7f1e6" stroke-width="3.5" stroke-linejoin="round">
+    <text x="520" y="150">KOLOLO</text>
+    <text x="666" y="256">NTINDA</text>
+    <text x="596" y="414">BUGOLOBI</text>
+    <text x="224" y="220">MAKERERE</text>
+    <text x="148" y="360">MENGO</text>
+    <text x="320" y="424">MUYENGA</text>
+    <text x="352" y="182">NAKASERO</text>
+    <text x="672" y="106">NAKAWA</text>
+  </g>
+
+  <!-- pin + pulse at Ian Rd, Kampala -->
+  <g filter="url(#shadow)">
+    <circle cx="440" cy="272" r="21" fill="#c85a17" opacity=".18">
+      <animate attributeName="r" values="14;30;14" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".3;.04;.3" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="440" cy="272" r="12" fill="#c85a17" opacity=".28"/>
+    <path d="M440 304 C424 286 416 274 416 259 A24 24 0 1 1 464 259 C464 274 456 286 440 304 Z" fill="#1d1a1c" filter="url(#pinShadow)"/>
+    <circle cx="440" cy="258" r="8.5" fill="#ffb27a"/>
+  </g>
+
+  <!-- location card -->
+  <g filter="url(#shadow)">
+    <rect x="468" y="220" width="244" height="74" rx="16" fill="#fffdf9"/>
+    <circle cx="490" cy="244" r="5.5" fill="#c85a17"/>
+    <text x="504" y="249" font-family="Urbanist,Arial,sans-serif" font-size="15" font-weight="800" fill="#1d1a1c">Ian Rd, Kampala</text>
+    <text x="484" y="269" font-family="Urbanist,Arial,sans-serif" font-size="12" font-weight="600" fill="#6b6064">RS Roofing Contractors Uganda</text>
+    <text x="484" y="285" font-family="Urbanist,Arial,sans-serif" font-size="11" font-weight="700" fill="#8a7c70" letter-spacing=".06em">PLUS CODE CH38+9G</text>
+  </g>
+
+  <!-- footer note -->
+  <rect x="18" y="476" width="276" height="28" rx="14" fill="#ffffff" opacity=".86"/>
+  <text x="32" y="494" font-family="Urbanist,Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.1" fill="#5c5156">ILLUSTRATIVE MAP · NOT TO SCALE</text>
+</svg>

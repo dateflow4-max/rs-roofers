@@ -1,0 +1,102 @@
+RS ROOFING CONTRACTORS UGANDA — VERCEL DEPLOY & LAUNCH CHECKLIST
+=================================================================
+
+1) WHAT IS IN THIS FOLDER
+- index.html ............ Homepage: hero slides + booking bar, scroll-built roof section
+                          (animated SVG by default, optional assets/roof-build.mp4 hook),
+                          services carousel with detail modals and short service videos,
+                          4-step how-it-works, real Google review quotes, FAQ accordion,
+                          map (live Google Maps when online, local Kampala SVG fallback
+                          with zoom controls), 4-step booking sheet, lead popup, AI chat,
+                          review + WhatsApp floating buttons.
+- roof-repair.html ...... Dedicated roof repairs / leaks page (Service + Breadcrumb + FAQPage schema).
+- roof-replacement.html . Dedicated roof replacement page (Service + Breadcrumb + FAQPage schema).
+- flat-roofing.html ..... Dedicated EPDM flat roofing page (Service + Breadcrumb + FAQPage schema).
+- service-page.css ...... Shared stylesheet for the three service pages (linked with ?v=).
+- styles.css ........... Homepage styles, including the distinct mobile design pass.
+- script.js ............ All homepage behaviour (hero engine, booking, modals, chat, map, FAQ).
+- ai.html .............. Human + AI readable facts page (linked in llms files + alternates).
+- llms.txt ............. Short AI-readable business summary (/llms.txt).
+- llms-full.txt ........ Full AI-readable business file (/llms-full.txt).
+- ai-facts.json ........ Structured JSON facts for AI agents (/ai-facts.json).
+- robots.txt, sitemap.xml  Search engine + AI crawler directives and URL list.
+- assets/ .............. SVG art, Kampala local map fallback (kampala-map.svg), local fonts,
+                          placeholder review portraits (r1-r6.jpg), short video assets 1–9.mp4.
+- api/chat.js .......... Vercel Serverless Function for the AI chat (Google Gemini; built-in
+                          fallback answers when GEMINI_API_KEY is not set).
+- vercel.json .......... Security + cache headers, content types for AI text/JSON files, /ai rewrite.
+- package.json ......... Marks the folder as an ES module project (needed for api/chat.js).
+- google-flow-scroll-video-prompt.txt  Prompt for the optional scroll-scrubbed roof-build video.
+
+2) DEPLOY ON VERCEL
+- Push this folder to a GitHub/GitLab/Bitbucket repo (recommended) and import it in Vercel, or
+  run `vercel` from this folder with the Vercel CLI.
+- Framework preset: Other. Build command: none. Output directory: `.` (static files at root).
+  Vercel automatically serves /api/chat.js as a serverless function.
+- Security headers, cache headers and the /ai -> /ai.html rewrite come from vercel.json.
+- Add your custom domain in Vercel -> Project -> Settings -> Domains. The site canonical uses
+  https://www.rsroofinguganda.com/ — make www the primary domain (redirect the apex to www, or
+  change every canonical/OG/JSON-LD URL and the AI files if you prefer the apex).
+
+3) BEFORE LAUNCH — VERIFY THESE DETAILS
+- Domain: https://www.rsroofinguganda.com/ is used in index.html, the three service pages,
+  ai.html, llms.txt, llms-full.txt, ai-facts.json, robots.txt, sitemap.xml (search the folder
+  for "rsroofinguganda.com" if the domain changes).
+- Phone / WhatsApp: +256 708 212171 (displayed as 0708 212171). Used in index.html (body data,
+  header/footer/map tel + wa.me links), the three service pages, api/chat.js/script.js copy,
+  ai files. Update everywhere if it changes.
+- Address / map: Ian Rd, Kampala, Uganda — coordinates 0.4034173, 32.5663587, Plus Code CH38+9G.
+  The Google Maps iframe, directions link and review links in index.html use these. Update
+  script.js MAP_QUERY fallback/text and the AI files if the listing changes.
+- Reviews: the homepage shows the real Google listing summary (5.0 from 4 reviews) and quotes
+  MUYINGO TERRY, Teens Hub and Sserugo Edwin; the fourth review is not quoted. Reviewer portraits
+  (assets/people/r1-r6.jpg) are illustrative placeholders — replace with real photos or remove.
+  Do not add Review/AggregateRating schema unless the reviews are collected and displayed in a
+  way that meets Google's review-snippet policy. No such schema is present.
+- Copy mentions "job done, guaranteed" in the how-it-works section — make sure the guarantee you
+  intend to offer matches what your business will honour.
+- Video assets (assets/videos/1-9.mp4) are used on hero slides and service cards. Confirm you own
+  or have permission to use them and that they are relevant to the business; otherwise replace
+  or remove the <video> sources in index.html and the `vid` entries in script.js.
+- Email address and opening hours are not published on the site. Do not add unverified ones; add
+  them only once confirmed (and then update the AI files too).
+- Google Business Profile: claim/keep the listing accurate (name, category "Roofing contractor",
+  Ian Rd address, phone, service area, hours, real photos, services) and collect real reviews.
+
+4) AI CHAT (GEMINI) — OPTIONAL
+- Vercel -> Project -> Settings -> Environment Variables: add GEMINI_API_KEY (Google AI Studio:
+  aistudio.google.com -> API keys). Optional: GEMINI_MODEL (default gemini-2.5-flash).
+- Redeploy. Without a key, /api/chat returns short built-in fallback answers so the chat still works.
+- /api/chat accepts POST { messages: [{ role, content }] } and returns { reply }.
+
+5) BOOKING LEADS
+- The booking sheet is a 4-step flow: services (multi-select), property/problem/urgency/slot,
+  contact details with a review summary. On "Confirm booking" it opens WhatsApp
+  (wa.me/256708212171) with all details pre-filled so the customer just presses send, then shows
+  a confirmation panel with a fallback "Open WhatsApp & send booking" link.
+- This build does not post leads to a third-party form inbox (the site is set up for Vercel).
+  If you want a stored lead log or email notification, add a serverless endpoint (e.g.
+  /api/booking) or a form service and call it from the submit handler in script.js.
+- Test one booking on a real phone after deploy and confirm WhatsApp opens with the full message.
+
+6) OPTIONAL — FLOW ROOF-BUILD VIDEO
+- Generate the scroll-scrubbed roof build with google-flow-scroll-video-prompt.txt, export as
+  assets/roof-build.mp4 (H.264, muted, no audio needed), upload it, and add:
+    <source src="assets/roof-build.mp4" type="video/mp4">
+  inside <video id="buildVideo"> in index.html. Until then the SVG build animation plays and the
+  JS falls back automatically if the video is missing or fails to load.
+- Nothing else in the HTML references roof-build.mp4, so there is no 404/console error without it.
+
+7) AFTER LAUNCH
+- Verify the domain resolves over HTTPS and the www/apex redirect works.
+- Google Search Console: add the domain property and submit sitemap.xml.
+- Bing Webmaster Tools: add site and submit sitemap.xml (IndexNow optional).
+- Check /llms.txt, /llms-full.txt, /ai-facts.json, /ai.html and /ai load at the live domain.
+- Test on a real phone: hero caption + booking bar at normal and short heights, 4-step booking
+  (prefill, WhatsApp handoff), services swipe, review popover, map zoom + offline fallback,
+  chat, FAQ accordion, no horizontal scroll.
+- Collect and reply to real Google reviews; update the rating/count on the site if the listing
+  changes, and replace placeholder portraits.
+- Rankings are never guaranteed: local leads come from the Google Business Profile, real
+  reviews, dedicated service pages, fast mobile pages and consistent business details
+  (name, address, phone, website).

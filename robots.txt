@@ -1,4 +1,4 @@
-# robots.txt for Ares Roofers UK — https://aresroofers.co.uk/
+# robots.txt for RS Roofing Contractors Uganda — https://www.rsroofinguganda.com/
 # Search engines and AI assistants are welcome to crawl and cite the public site.
 # AI-readable resources: /llms.txt, /llms-full.txt, /ai-facts.json, /ai.html
 
@@ -52,4 +52,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://aresroofers.co.uk/sitemap.xml
+Sitemap: https://www.rsroofinguganda.com/sitemap.xml

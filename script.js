@@ -448,7 +448,7 @@
     for (var i = 0; i < 3; i++) {
       cards.forEach(function(c) { var clone = c.cloneNode(true); clone.setAttribute('aria-hidden','true'); track.appendChild(clone); });
     }
-  })()
+  })();
 
   /* ---------- how-it-works: scroll-locked sequential step reveal ---------- */
   (function howStepsInit() {
@@ -688,8 +688,11 @@
       const b = e.target.closest("button"); if (!b) return;
       const text = b.textContent;
       const cur = issueField.value.trim();
+      const textLower = text.toLowerCase();
       if (!cur) issueField.value = text;
-      else if (cur.toLowerCase().indexOf(text.toLowerCase()) === -1) issueField.value = cur.replace(/[,\s]+$/, "") + ", " + text;
+      else if (cur.toLowerCase().indexOf(textLower) > -1) { /* already included */ }
+      else if (textLower.indexOf(cur.toLowerCase()) > -1) issueField.value = text; // typed filter fragment → autofill the full suggestion
+      else issueField.value = cur.replace(/[,\s]+$/, "") + ", " + text;
       issueField.focus({ preventScroll: true });
       const len = issueField.value.length;
       try { issueField.setSelectionRange(len, len); } catch (err) {}
@@ -699,6 +702,7 @@
   if (form) {
     form.addEventListener("change", (e) => {
       if (e.target && e.target.name === "service") renderIssueSuggest();
+      if (errBox && !errBox.hidden) errBox.hidden = true;
     });
   }
 
@@ -837,6 +841,7 @@
       }
     });
     form.addEventListener("input", (e) => {
+      if (errBox && !errBox.hidden) errBox.hidden = true;
       if (step === 3) renderReview();
       if (e.target && e.target.name === "issue") renderIssueSuggest();
     });
@@ -959,10 +964,11 @@
     closeChat(); closeService(true);
     setRating(rating);
     reviewPop.hidden = false; reviewFab.setAttribute("aria-expanded", "true");
+    placeFloating();
   }
   function closeReviewPop() {
     if (!reviewPop || reviewPop.hidden) return;
-    reviewPop.hidden = true; if (reviewFab) reviewFab.setAttribute("aria-expanded", "false");
+    reviewPop.hidden = true; resetFloat(reviewPop); if (reviewFab) reviewFab.setAttribute("aria-expanded", "false");
   }
   if (reviewFab && reviewPop) {
     reviewFab.addEventListener("click", () => { if (reviewPop.hidden) openReviewPop(); else closeReviewPop(); });
@@ -1080,7 +1086,7 @@
   }
   function closeChat() {
     if (!chatPanel || chatPanel.hidden) return;
-    chatPanel.hidden = true;
+    chatPanel.hidden = true; resetFloat(chatPanel);
     if (chatFab) { chatFab.setAttribute("aria-expanded", "false"); chatFab.classList.remove("open"); }
   }
   function openChat() {
@@ -1091,6 +1097,7 @@
     if (!chatGreeted) { chatGreeted = true; renderMsg("bot", CHAT_GREETING); }
     if (chatInput && finePointer) chatInput.focus({ preventScroll: true });
     if (chatLog) chatLog.scrollTop = chatLog.scrollHeight;
+    placeFloating();
   }
   if (chatFab && chatPanel) {
     chatFab.addEventListener("click", () => { if (chatPanel.hidden) openChat(); else closeChat(); });
@@ -1105,6 +1112,45 @@
       sendChat(b.textContent.trim());
     }));
   }
+
+  /* ---------- keep open floating panels clear of the hero booking bar ---------- */
+  const heroBar = document.getElementById("search");
+  let floatRaf = 0;
+  function resetFloat(el) { if (!el) return; el.style.bottom = ""; el.style.maxHeight = ""; el.style.overflowY = ""; }
+  function placeFloating() {
+    const vh = window.innerHeight || root.clientHeight || 0;
+    if (vh <= 0) return;
+    const bar = heroBar ? heroBar.getBoundingClientRect() : null;
+    const barOn = !!(bar && bar.width > 0 && bar.height > 0 && bar.bottom > 0 && bar.top < vh);
+    const fit = (el, scrollable) => {
+      if (!el || el.hidden) return;
+      resetFloat(el);
+      const h = el.offsetHeight;
+      const r = el.getBoundingClientRect();
+      const base = parseFloat(getComputedStyle(el).bottom) || 0;
+      let bottomEdge = vh - base;                       // y of the panel's bottom edge
+      if (bottomEdge - h < 8) bottomEdge = h + 8;       // keep the top on-screen on short viewports
+      if (barOn && r.width > 0 && r.left < bar.right && r.right > bar.left) {
+        const cleared = bar.top - 8;                    // sit just above the hero booking bar
+        if (cleared >= 188) {
+          bottomEdge = Math.min(bottomEdge, cleared);
+          if (bottomEdge - 8 < h) {                     // not enough height → shrink & scroll inside
+            el.style.maxHeight = Math.floor(bottomEdge - 8) + "px";
+            if (scrollable) el.style.overflowY = "auto";
+          }
+        }
+      }
+      el.style.bottom = Math.max(0, vh - bottomEdge) + "px";
+    };
+    fit(reviewPop, true);
+    fit(chatPanel, false);
+  }
+  function scheduleFloat() {
+    if (floatRaf) return;
+    floatRaf = requestAnimationFrame(() => { floatRaf = 0; placeFloating(); });
+  }
+  window.addEventListener("scroll", scheduleFloat, { passive: true });
+  window.addEventListener("resize", scheduleFloat);
 
   /* ---------- global Escape + hash booking deep-links ---------- */
   document.addEventListener("keydown", (e) => {

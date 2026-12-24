@@ -1,4 +1,4 @@
-ARES ROOFERS UK — GOOGLE FLOW PROMPT FOR THE SCROLL-BUILD VIDEO
+RS ROOFING CONTRACTORS UGANDA - GOOGLE FLOW PROMPT FOR THE SCROLL-BUILD VIDEO
 ================================================================
 What this video is for: the "A roof, built layer by layer" section on the
 homepage. The site pins that section and scrubs the video forward/backward as
@@ -19,7 +19,7 @@ HOW TO GENERATE IT IN GOOGLE FLOW (takes about 2 minutes)
    make five clips and join them in order (CapCut, VN, or the ffmpeg command at
    the bottom) into one file.
 6. Rename the final file to:  roof-build.mp4
-   and put it in:             ares-roofers-uk/assets/roof-build.mp4
+   and put it in:             the site's assets folder: assets/roof-build.mp4
    The website detects the file automatically and switches the scroll section
    from the drawn house to the video. No code changes are needed. Keep the
    video silent; the page plays it muted and only moves it with the scrollbar.
@@ -31,14 +31,13 @@ FORMAT: 16:9, 8 seconds, 1080p, photorealistic, one continuous locked-off wide
 shot, no cuts, no camera movement, completely silent — no dialogue, no music,
 no voice-over, no sound effects.
 
-SETTING: A single two-storey British semi-detached brick house seen straight on
-from across a quiet residential street, centred in frame with clean margins of
-sky above and road below. Warm red-brown brick walls, white-framed sash
-windows, dark front door, small front garden, pale stone pavement. Soft golden
-late-afternoon British light, pale peach and apricot sky with thin clouds,
-distant rooftops slightly out of focus behind the house. Calm, premium,
-architectural commercial photography, 35mm lens, crisp natural detail, gentle
-film grain.
+SETTING: A single two-storey Kampala house with warm red-brown brick and plaster
+walls, seen straight on from across a quiet residential street, centred in frame
+with clean margins of sky above and road below. White-framed windows, dark front
+door, small front garden, neat paved yard. Soft golden late-afternoon tropical
+light, pale peach and apricot sky with thin clouds, distant rooftops slightly out
+of focus behind the house. Calm, premium, architectural commercial photography,
+35mm lens, crisp natural detail, gentle film grain.
 
 ACTION: A precise stop-motion time-lapse in which the house roof builds itself
 layer by layer, in strict order, while the house, windows, doors, walls and
@@ -75,8 +74,8 @@ lighting, identical architecture on every frame.
 
 LOOK: Warm terracotta brick, slate-blue roof, cream and peach sky, charcoal
 membrane, bright white fascia. Rich real texture in brick and slate, soft
-golden light coming from camera-left, gentle long shadows, high-end British
-property commercial, clean and realistic. No on-screen text, no captions, no
+golden light coming from camera-left, gentle long shadows, high-end property
+commercial, clean and realistic. No on-screen text, no captions, no
 logos, no watermarks, no user interface, no borders, no letterboxing.
 -----------------------------------------------------------
 
@@ -95,8 +94,8 @@ warped perspective, distorted architecture, duplicated roof, fisheye, blur.
 
 PROMPT 2 — START-FRAME IMAGE (optional, for "Frames to video")
 --------------------------------------------------------------
-Photorealistic architectural photograph, 16:9, of a single two-storey British
-semi-detached red-brick house seen straight on from across a quiet street,
+Photorealistic architectural photograph, 16:9, of a single two-storey Kampala
+red-brick house seen straight on from across a quiet street,
 centred with generous sky above. The roof is stripped to a bare pale-pine
 timber frame: clean triangular trusses and rafters forming a sharp gable, open
 sky visible through the beams, no tiles and no membrane. White sash windows,
@@ -115,7 +114,7 @@ with the same house, street, framing and light, then join them in order A→E.
 Keep the first and last half-second calm so the joins feel natural.
 
 CLIP A — Bare frame to membrane:
-Locked-off wide shot of a British red-brick semi-detached house at golden hour,
+Locked-off wide shot of a red-brick Kampala house at golden hour,
 bare timber roof trusses visible against a peach sky. Time-lapse: battens
 fasten across the rafters and a charcoal breathable membrane rolls out and
 seals both roof slopes. House and camera perfectly still. No people, no text.
@@ -135,7 +134,7 @@ otherwise still. No people, no text.
 CLIP D — Fascia, gutters and final finish:
 Same house, same camera, same light. White fascia boards, black guttering and
 downpipes install along the eaves of the slate roof. End on a steady, handsome
-finished British house. No people, no text.
+finished house. No people, no text.
 
 CLIP E — Hero ending (2–4s pick-up):
 Same finished house, same locked-off camera, same light. Hold completely
@@ -166,4 +165,4 @@ WHAT THE SITE DOES WITH IT
   stay in sync with the same scroll progress.
 - Keep the clip silent and avoid cuts inside it: the section scrubs it like a
   timeline, so a single locked-off shot reads best.
-- Keep the file name and folder exactly: ares-roofers-uk/assets/roof-build.mp4
+- Keep the file name and folder exactly: assets/roof-build.mp4

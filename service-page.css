@@ -1,4 +1,4 @@
-/* Ares Roofers UK — supporting service pages. Shares the homepage palette and local fonts. */
+/* RS Roofing Contractors Uganda — supporting service pages. Shares the homepage palette and local fonts. */
 @font-face{font-family:"Gilda Display";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/gilda-display-latin.woff2") format("woff2")}
 @font-face{font-family:"Urbanist";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/urbanist-latin.woff2") format("woff2")}
 :root{--ink:#1d1a1c;--paper:#f6f2ec;--cream:#efe8dd;--peach:#f7d9c6;--fire:#c85a17;--fire2:#a8480f;--muted:#6b6064;--rule:rgba(29,26,28,.12);--green:#25D366;--serif:"Gilda Display",Georgia,serif;--sans:"Urbanist",system-ui,sans-serif;--out:cubic-bezier(.16,1,.3,1)}
@@ -12,6 +12,7 @@ button{font:inherit;cursor:pointer}
 .sp-nav{position:sticky;top:0;z-index:20;background:rgba(246,242,236,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
 .sp-nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
 .sp-brand{font-family:var(--serif);font-size:22px;line-height:1;white-space:nowrap}
+.sp-cta-short{display:none}
 .sp-nav nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;font-weight:700}
 .sp-nav nav a{opacity:.78;transition:opacity .2s}
 .sp-nav nav a:hover{opacity:1}
@@ -92,9 +93,12 @@ button{font:inherit;cursor:pointer}
 }
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}
-  .sp-nav .wrap{height:60px}
-  .sp-brand{font-size:19px}
-  .sp-nav .btn{padding:8px 13px;font-size:12px;min-height:36px}
+  .sp-nav .wrap{height:60px;gap:8px}
+  .sp-brand{font-size:clamp(15px,4.7vw,19px);min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+  .sp-nav nav{flex:none;margin-left:auto}
+  .sp-nav .btn{padding:8px 12px;font-size:12px;min-height:40px}
+  .sp-cta-long{display:none}
+  .sp-cta-short{display:inline}
   .hero{padding:30px 0 38px}
   .hero h1{font-size:clamp(34px,11vw,46px)}
   .cta-row{flex-direction:column;align-items:stretch}
