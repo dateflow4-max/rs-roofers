@@ -258,10 +258,13 @@
     const heroSend = $("#heroSend"), loc = $("#hLocation");
     function sendQuick() {
       closePops();
-      openBooking(quick.service, { property: quick.property, slot: quick.slot, location: loc ? loc.value.trim() : "" });
+      const location = loc ? loc.value.trim() : "";
+      // if service, property and slot are all chosen, jump straight to the details step (step 3)
+      const stepStart = (quick.service && quick.property && quick.slot) ? 3 : 0;
+      openBooking(quick.service, { property: quick.property, slot: quick.slot, location: location, step: stepStart });
     }
     if (heroSend) heroSend.addEventListener("click", sendQuick);
-    if (pc) pc.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendQuick(); } });
+    if (loc) loc.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendQuick(); } });
   })();
 
   /* ==========================================================================
@@ -309,24 +312,26 @@
   function stageFor(p) { return p < 0.2 ? 0 : p < 0.4 ? 1 : p < 0.76 ? 2 : p < 0.88 ? 3 : 4; }
   function renderBuild(p) {
     if (!buildSec) return;
+    // clamp p so at p=0 we still show a faint starting state
+    const pp = Math.max(0, Math.min(1, p));
     if (videoOn && buildVideo && buildVideo.duration) {
-      const t = Math.max(0, Math.min(buildVideo.duration - 0.05, p * (buildVideo.duration - 0.05)));
+      const t = Math.max(0, Math.min(buildVideo.duration - 0.05, pp * (buildVideo.duration - 0.05)));
       if (Math.abs(t - lastVideoT) > 0.035) { lastVideoT = t; try { buildVideo.currentTime = t; } catch (e) {} }
     } else {
-      if (L.truss) L.truss.setAttribute("opacity", ramp(p, 0.02, 0.12).toFixed(3));
-      if (L.membrane) L.membrane.setAttribute("opacity", ramp(p, 0.16, 0.28).toFixed(3));
-      if (L.batten) L.batten.setAttribute("opacity", ramp(p, 0.26, 0.37).toFixed(3));
+      if (L.truss) L.truss.setAttribute("opacity", Math.max(0.08, ramp(pp, 0.02, 0.12)).toFixed(3));
+      if (L.membrane) L.membrane.setAttribute("opacity", ramp(pp, 0.16, 0.28).toFixed(3));
+      if (L.batten) L.batten.setAttribute("opacity", ramp(pp, 0.26, 0.37).toFixed(3));
       rows.forEach((r) => {
         const i = Number(r.dataset.row || 0);
-        r.setAttribute("opacity", ramp(p, 0.4 + i * 0.052, 0.5 + i * 0.052).toFixed(3));
+        r.setAttribute("opacity", ramp(pp, 0.4 + i * 0.052, 0.5 + i * 0.052).toFixed(3));
       });
-      if (L.ridge) L.ridge.setAttribute("opacity", ramp(p, 0.78, 0.88).toFixed(3));
-      if (L.fascia) L.fascia.setAttribute("opacity", ramp(p, 0.88, 0.98).toFixed(3));
-      if (L.scaffold) L.scaffold.setAttribute("opacity", (1 - ramp(p, 0.45, 0.68)).toFixed(3));
-      if (buildSvg) buildSvg.style.transform = "rotateY(" + (-10 + p * 20).toFixed(2) + "deg) scale(" + (0.98 + p * 0.02).toFixed(3) + ")";
+      if (L.ridge) L.ridge.setAttribute("opacity", ramp(pp, 0.78, 0.88).toFixed(3));
+      if (L.fascia) L.fascia.setAttribute("opacity", ramp(pp, 0.88, 0.98).toFixed(3));
+      if (L.scaffold) L.scaffold.setAttribute("opacity", (1 - ramp(pp, 0.45, 0.68)).toFixed(3));
+      if (buildSvg) buildSvg.style.transform = "rotateY(" + (-10 + pp * 20).toFixed(2) + "deg) scale(" + (0.98 + pp * 0.02).toFixed(3) + ")";
     }
-    if (bFill) bFill.style.width = (p * 100).toFixed(1) + "%";
-    const s = stageFor(p);
+    if (bFill) bFill.style.width = (pp * 100).toFixed(1) + "%";
+    const s = stageFor(pp);
     if (s !== lastStage) {
       lastStage = s;
       if (bText) bText.textContent = B_COPY[s];
@@ -406,7 +411,7 @@
   function requestUpdate() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", debounce(() => { layoutServices(); requestUpdate(); }, 80), { passive: true });
-  window.addEventListener("load", () => { layoutServices(); requestUpdate(); });
+  window.addEventListener("load", () => { layoutServices(); requestUpdate(); setTimeout(requestUpdate, 400); });
   layoutServices();
   update();
 
@@ -437,48 +442,44 @@
       card.addEventListener("mouseleave", () => { v.pause(); });
     });
   })();
-  (function reviewsCarousel() {
-    const rail = $("#reviewTrack"), prev = $("#revPrev"), next = $("#revNext");
-    if (!rail) return;
-    const stepSize = () => {
-      const c = rail.querySelector(".review-card");
-      return c ? c.getBoundingClientRect().width + 12 : Math.max(240, rail.clientWidth * 0.8);
-    };
-    const go = (dir) => rail.scrollBy({ left: dir * stepSize(), behavior: reduced ? "auto" : "smooth" });
-    if (prev) prev.addEventListener("click", () => go(-1));
-    if (next) next.addEventListener("click", () => go(1));
-    let timer = null;
-    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-    const start = () => {
-      stop();
-      if (reduced || rail.scrollWidth <= rail.clientWidth + 2) return;
-      timer = setInterval(() => {
-        if (rail.scrollLeft <= 2) rail.scrollTo({ left: rail.scrollWidth, behavior: "auto" });
-        else rail.scrollBy({ left: -stepSize(), behavior: "smooth" });
-      }, 4200);
-    };
-    rail.addEventListener("mouseenter", stop);
-    rail.addEventListener("mouseleave", start);
-    rail.addEventListener("focusin", stop);
-    rail.addEventListener("focusout", start);
-    rail.addEventListener("touchstart", stop, { passive: true });
-    rail.addEventListener("touchend", start, { passive: true });
-    window.addEventListener("resize", debounce(start, 200));
-    start();
-  })();
+  /* ---------- reviews: CSS marquee, pause on hover via CSS ---------- */
+  (function reviewMarquee() {
+    var track = document.getElementById('reviewTrack');
+    if (!track) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cards = Array.from(track.querySelectorAll('.review-card'));
+    cards.forEach(function(c) { var clone = c.cloneNode(true); clone.setAttribute('aria-hidden','true'); track.appendChild(clone); });
+  })()
 
-  /* ---------- how-it-works: all steps visible, light the active one ---------- */
-  const howSteps = $$(".how-step");
-  if (howSteps.length) {
-    if ("IntersectionObserver" in window && !reduced) {
-      const howIo = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) howSteps.forEach((s) => s.classList.toggle("lit", s === e.target));
-      }), { threshold: 0.35, rootMargin: "0px 0px -8% 0px" });
-      howSteps.forEach((s) => howIo.observe(s));
-    } else {
-      howSteps.forEach((s, i) => s.classList.toggle("lit", i === howSteps.length - 1));
+  /* ---------- how-it-works: scroll-locked sequential step reveal ---------- */
+  (function howStepsInit() {
+    const howSec = $("#how"), howStepsAll = $$(".how-step");
+    if (!howSec || !howStepsAll.length) return;
+    let litCount = 0;
+    // light step 1 immediately when section enters view
+    function lightStep(n) {
+      if (n >= howStepsAll.length) return;
+      howStepsAll.forEach((s, i) => {
+        if (i < n) s.classList.add("done");
+        else s.classList.remove("done");
+        s.classList.toggle("lit", i === n);
+      });
+      litCount = n;
     }
-  }
+    lightStep(0);
+    if (reduced) { howStepsAll.forEach((s) => { s.classList.add("done"); s.classList.remove("lit"); }); return; }
+    // drive steps from scroll progress within the how section
+    function onScroll() {
+      const r = howSec.getBoundingClientRect();
+      const total = Math.max(1, r.height - window.innerHeight);
+      const p = Math.max(0, Math.min(1, -r.top / total));
+      // 4 steps across 0→1 progress: step lights at 0, 0.25, 0.5, 0.75
+      const step = Math.min(howStepsAll.length - 1, Math.floor(p * howStepsAll.length));
+      if (step !== litCount) lightStep(step);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
 
   /* ==========================================================================
      FAQ — one open at a time, animated with CSS grid rows
