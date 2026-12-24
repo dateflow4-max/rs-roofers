@@ -415,31 +415,27 @@
   layoutServices();
   update();
 
-  /* ---------- service card videos: lazy load, play on hover (desktop) / autoplay muted (mobile) ---------- */
+  /* ---------- service card videos: autoplay when in view on all devices ---------- */
   (function svcVideos() {
     const cards = $$(".card");
-    const isMobile = () => !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const loadVideo = (v) => {
       if (v.dataset.loaded) return;
       v.dataset.loaded = "1";
       v.load();
-      v.addEventListener("canplay", () => v.classList.add("ready"), { once: true });
+      v.addEventListener("canplay", () => { v.classList.add("ready"); v.play().catch(() => {}); }, { once: true });
     };
     const io = "IntersectionObserver" in window
       ? new IntersectionObserver((entries) => entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          const v = e.target.querySelector("video"); if (v) loadVideo(v);
-          if (isMobile()) { const v2 = e.target.querySelector("video"); if (v2) v2.play().catch(() => {}); }
+          const v = e.target.querySelector("video"); 
+          if (v) { loadVideo(v); v.play().catch(() => {}); }
           io.unobserve(e.target);
-        }), { threshold: 0.1 })
+        }), { threshold: 0.2 })
       : null;
     cards.forEach((card) => {
       const v = card.querySelector("video"); if (!v) return;
       if (io) io.observe(card);
-      else loadVideo(v);
-      // desktop: play on hover, pause on leave
-      card.addEventListener("mouseenter", () => { loadVideo(v); v.play().catch(() => {}); });
-      card.addEventListener("mouseleave", () => { v.pause(); });
+      else { loadVideo(v); v.play().catch(() => {}); }
     });
   })();
   /* ---------- reviews: CSS marquee, pause on hover via CSS ---------- */
@@ -448,7 +444,10 @@
     if (!track) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var cards = Array.from(track.querySelectorAll('.review-card'));
-    cards.forEach(function(c) { var clone = c.cloneNode(true); clone.setAttribute('aria-hidden','true'); track.appendChild(clone); });
+    // Clone cards 3× for seamless infinite loop (4 total sets = 16 cards)
+    for (var i = 0; i < 3; i++) {
+      cards.forEach(function(c) { var clone = c.cloneNode(true); clone.setAttribute('aria-hidden','true'); track.appendChild(clone); });
+    }
   })()
 
   /* ---------- how-it-works: scroll-locked sequential step reveal ---------- */
@@ -474,7 +473,8 @@
       const total = Math.max(1, r.height - window.innerHeight);
       const p = Math.max(0, Math.min(1, -r.top / total));
       // 4 steps across 0→1 progress: step lights at 0, 0.25, 0.5, 0.75
-      const step = Math.min(howStepsAll.length - 1, Math.floor(p * howStepsAll.length));
+      // Add +1 to length so the last step completes before section ends
+      const step = Math.min(howStepsAll.length - 1, Math.floor(p * (howStepsAll.length + 1)));
       if (step !== litCount) lightStep(step);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -614,7 +614,7 @@
 
   /* ==========================================================================
      BOOKING ONBOARDING — 4 compact steps, multi-service, smart suggestions,
-     WhatsApp handoff + Netlify Forms
+     WhatsApp handoff (no server-side form needed on Vercel)
      ========================================================================== */
   const overlay = $("#bookOverlay"), form = $("#bookForm"), doneBox = $("#bookDone");
   const backBtn = $("#bookBack"), nextBtn = $("#bookNext"), submitBtn = $("#bookSubmit");
@@ -978,14 +978,25 @@
   }
 
   /* ==========================================================================
-     LOCAL MAP — works offline (SVG + zoom). External Google Maps links open
-     the real listing for directions; no third-party map script needed.
+     LOCAL MAP — live Google map when online, local SVG fallback offline
+     (plus zoom), with direct Google Maps links for the real listing.
      ========================================================================== */
   const mapView = $("#mapView"), mapZoomEl = $("#mapZoom");
+  const mapIframe = $("#mapIframe"), mapFallback = $("#mapFallback");
   let mapZoom = 1;
   function setMapZoom(z) {
     mapZoom = clamp(z, 1, 2.8);
     if (mapView) mapView.style.transform = "scale(" + mapZoom.toFixed(3) + ")";
+  }
+  function syncMapSource() {
+    const online = navigator.onLine !== false;
+    if (mapIframe) mapIframe.hidden = !online;
+    if (mapFallback) mapFallback.hidden = online;
+  }
+  if (mapIframe || mapFallback) {
+    syncMapSource();
+    window.addEventListener("online", syncMapSource);
+    window.addEventListener("offline", syncMapSource);
   }
   if (mapZoomEl) {
     $$("[data-map]", mapZoomEl).forEach((b) => b.addEventListener("click", () => {
@@ -997,7 +1008,7 @@
   }
 
   /* ==========================================================================
-     CHAT (right bubble) — Gemini via Netlify Function, typing dots, min delay
+     CHAT (right bubble) — Gemini via Vercel Function (/api/chat), typing dots, min delay
      ========================================================================== */
   const chatPanel = $("#chatPanel"), chatLog = $("#chatLog"), chatForm = $("#chatForm"), chatInput = $("#chatInput");
   const chatSend = $("#chatSend"), chatFab = $("#chatFab");
@@ -1091,7 +1102,7 @@
     });
     $$(".chat-quick button").forEach((b) => b.addEventListener("click", () => {
       if (/book/i.test(b.textContent)) { closeChat(); openBooking(""); return; }
-      sendChat(b.textContent.replace(/\?$/, "?"));
+      sendChat(b.textContent.trim());
     }));
   }
 
