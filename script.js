@@ -1,4 +1,4 @@
-/* RS Roofing Contractors Uganda — site behaviour. No build step, no dependencies. */
+﻿/* RS Roofing Contractors Uganda — site behaviour. No build step, no dependencies. */
 (function () {
   "use strict";
   const $ = (s, c) => (c || document).querySelector(s);

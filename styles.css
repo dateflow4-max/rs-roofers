@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Ares Roofers UK — styles
    Hero + nav carry the supplied reference's structure, timing and layers.
    Everything below the hero is a smaller, quieter scale with its own desktop
@@ -218,7 +218,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0}
 .card:hover img{transform:scale(1.09)}
 /* service card video — same layer as img, fades in when ready, img stays as fallback */
 .card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform 1.1s var(--out);pointer-events:none}
-.card video.ready{opacity:1}
+.card video.ready{opacity:1;animation:none}
 .card:hover video{transform:scale(1.09)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,10,.02) 30%,rgba(10,8,10,.9) 88%);pointer-events:none}
 .card .meta{position:absolute;z-index:2;left:17px;right:17px;bottom:17px}
@@ -251,7 +251,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0}
 /* ==========================================================================
    HOW IT WORKS — sticky scroll-lock: steps light up 1→4 as you scroll, then releases
    ========================================================================== */
-.how{background:#151214;color:#fff;border-top:1px solid rgba(255,255,255,.07);position:relative;height:500vh}
+.how{background:#151214;color:#fff;border-top:1px solid rgba(255,255,255,.07);position:relative;height:320vh}
 .how-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:74px clamp(20px,6vw,88px) 64px}
 .how-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:32px}
 .how h2{font-size:clamp(28px,3.4vw,46px);line-height:1.05}
@@ -289,10 +289,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0}
 /* marquee wrapper */
 .review-marquee{display:flex;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%)}
 .review-marquee:hover .review-track{animation-play-state:paused}
-.review-track{display:flex;gap:14px;padding:4px 7px 14px;animation:marqueeScroll 32s linear infinite;will-change:transform;flex-shrink:0}
-@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.review-track{display:flex;gap:16px;padding:4px 14px 14px;animation:marqueeScroll 28s linear infinite;will-change:transform;flex-shrink:0;width:max-content}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(calc(-25% - 4px))}}
 .review-grid{display:contents}
-.review-card{flex:0 0 min(78vw,340px);background:#fff;border:1px solid var(--rule);border-radius:14px;padding:15px 16px;transition:transform .35s var(--out),box-shadow .35s}
+.review-card{flex:0 0 300px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:15px 16px;transition:transform .35s var(--out),box-shadow .35s}
 .review-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(29,26,28,.08)}
 .review-card header{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .review-card header img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule);background:var(--cream)}
@@ -653,8 +653,8 @@ footer{background:#151213;color:rgba(255,255,255,.72);padding:44px clamp(20px,6v
   .pop button{padding:10px 12px;font-size:14px}
 
   /* floating controls: compact, clear of the bar */
-  .side-fabs{left:12px;bottom:calc(70px + env(safe-area-inset-bottom));gap:8px}
-  .chat-bubble{right:12px;bottom:calc(70px + env(safe-area-inset-bottom))}
+  .side-fabs{left:12px;bottom:calc(20px + env(safe-area-inset-bottom));gap:8px}
+  .chat-bubble{right:12px;bottom:calc(20px + env(safe-area-inset-bottom))}
   .fab,.chat-bubble{width:42px;height:42px}
   .fab-wa svg{width:23px;height:23px}
   .review-pop{left:12px;bottom:calc(122px + env(safe-area-inset-bottom));width:min(300px,calc(100vw - 24px));padding:16px 16px 13px}
